@@ -32,7 +32,7 @@ then select **carta** as your session type.
 Note that the menu options update automatically after your session type selection. 
 Choose the CARTA version that meets your needs:
 
-- **CARTA 5.1.0** (recommended): Latest features and bug fixes
+- **CARTA 6.0.1** (recommended): Latest release, includes security fixes for 6.0.0
 (The screenshot is old and showed older versions only.)
 > ![image](../images/carta/2_select_carta_container.png)
 

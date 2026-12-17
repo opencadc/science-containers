@@ -2,7 +2,7 @@
 
 ## About
 
-A CARTA 5.1.0 session container for skaha with resource profiling via [psrecord](https://github.com/astrofrog/psrecord). On session exit, CPU, memory, and I/O usage logs and plots are written to `~/.carta_logs/`.
+A CARTA 6.0.1 session container for skaha with resource profiling via [psrecord](https://github.com/astrofrog/psrecord). On session exit, CPU, memory, and I/O usage logs and plots are written to `~/.carta_logs/`.
 
 This is a companion container to `skaha/carta` intended for performance diagnostics. For regular use, prefer `skaha/carta`.
 
@@ -25,7 +25,7 @@ When `start.sh` does run, you can force `psrecord` to stop after a fixed number 
 Example local run (macOS/Linux, map a folder with FITS as read-only data):
 
 ```
-docker run --rm -e PSRECORD_DURATION_SECONDS=120 -p 3002:3002 -v "$HOME/carta-data:/data:ro" images.canfar.net/skaha/carta:5.1.0-psrecord
+docker run --rm -e PSRECORD_DURATION_SECONDS=120 -p 3002:3002 -v "$HOME/carta-data:/data:ro" images.canfar.net/skaha/carta:6.0.1-psrecord
 ```
 
 Adjust the published host port to match the port CARTA prints in the container logs.
@@ -45,11 +45,11 @@ In order to push images to this registry, you need to be a publishing member of 
 ```
 docker buildx build \
   --platform linux/amd64 \
-  --tag images.canfar.net/skaha/carta:5.1.0-psrecord \
+  --tag images.canfar.net/skaha/carta:6.0.1-psrecord \
   . \
   --push
 ```
 
-To bake in a fixed duration (e.g. 600 seconds) for diagnostics, add `--build-arg PSRECORD_DURATION_SECONDS=600` and use a distinct tag (example: `5.1.0-psrecord-timed`).
+To bake in a fixed duration (e.g. 600 seconds) for diagnostics, add `--build-arg PSRECORD_DURATION_SECONDS=600` and use a distinct tag (example: `6.0.1-psrecord-timed`).
 
 After pushing, add the `carta` label to the image in the Harbor portal under `skaha/carta` to make it visible in the CANFAR science platform.
